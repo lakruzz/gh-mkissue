@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/lakruzz/gh-mkissue/cmd/mkissue"
+	"github.com/lakruzz/gh-mkissue/internal/config"
 )
 
 func TestPushCommand(t *testing.T) {
@@ -20,8 +21,9 @@ func TestPushCommand(t *testing.T) {
 		labels  bool
 		wantErr bool
 	}{
-		{name: "single", args: []string{"7"}, want: []int{7}},
-		{name: "list and flags", args: []string{"4,5,4", "--dir=workspace-drafts", "--force"}, want: []int{4, 5}, wantDir: "workspace-drafts", force: true},
+		{name: "single", args: []string{"7"}, want: []int{7}, labels: true},
+		{name: "labels disabled", args: []string{"7", "--create-labels=false"}, want: []int{7}},
+		{name: "list and flags", args: []string{"4,5,4", "--dir=workspace-drafts", "--force"}, want: []int{4, 5}, wantDir: "workspace-drafts", force: true, labels: true},
 		{name: "cleanup and labels", args: []string{"7", "--clean", "--create-labels"}, want: []int{7}, clean: true, labels: true},
 		{name: "open rejected", args: []string{"open"}, wantErr: true},
 		{name: "spaces rejected", args: []string{"1, 2"}, wantErr: true},
@@ -33,8 +35,13 @@ func TestPushCommand(t *testing.T) {
 			var called []int
 			command := newPushCmdWith(func(numbers []int, options mkissue.PushOptions, _ io.Writer) error {
 				called = numbers
-				if options.Directory != test.wantDir || options.Force != test.force || options.Clean != test.clean || options.CreateLabels != test.labels {
-					t.Errorf("options = %+v; want directory %q, force %v, clean %v, labels %v", options, test.wantDir, test.force, test.clean, test.labels)
+				wantDir := test.wantDir
+				if wantDir == "" {
+					cfg, _ := config.Load()
+					wantDir = cfg.ResolveDir(".issues")
+				}
+				if options.Directory != wantDir || options.Force != test.force || options.Clean != test.clean || options.CreateLabels != test.labels {
+					t.Errorf("options = %+v; want directory %q, force %v, clean %v, labels %v", options, wantDir, test.force, test.clean, test.labels)
 				}
 				return nil
 			})

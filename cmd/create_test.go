@@ -18,7 +18,7 @@ func TestCreateCommand(t *testing.T) {
 		wantErr bool
 	}{
 		{name: "local options", args: []string{"--file=" + issuePath, "--clean", "--create-labels"}, want: mkissue.CreateOptions{File: issuePath, Clean: true, CreateLabels: true}},
-		{name: "remote source", args: []string{"-f", issuePath, "-r", repository, "-b", branchName}, want: mkissue.CreateOptions{File: issuePath, Repo: repository, Branch: branchName}},
+		{name: "remote source", args: []string{"-f", issuePath, "-r", repository, "-b", branchName}, want: mkissue.CreateOptions{File: issuePath, Repo: repository, Branch: branchName, CreateLabels: true}},
 		{name: "missing file", wantErr: true},
 		{name: "gist and branch", args: []string{"-f", issuePath, "-g", "gist", "-b", branchName}, wantErr: true},
 		{name: "gist and repo", args: []string{"-f", issuePath, "-g", "gist", "-r", repository}, wantErr: true},

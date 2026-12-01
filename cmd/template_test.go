@@ -57,11 +57,11 @@ func TestTemplateDefaultFile(t *testing.T) {
 	if err := command.Execute(); err != nil {
 		t.Fatal(err)
 	}
-	content, err := os.ReadFile("template.issue.md")
+	content, err := os.ReadFile(filepath.Join(".issues", "template.issue.md"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if string(content) != templates.MinimalTemplate || output.String() != "Created template.issue.md\n" {
+	if string(content) != templates.MinimalTemplate || output.String() != "Created .issues/template.issue.md\n" {
 		t.Errorf("content = %q, output = %q", content, output.String())
 	}
 	command = newTemplateCmd()

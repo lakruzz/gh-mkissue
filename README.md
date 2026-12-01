@@ -28,7 +28,7 @@ gh mkissue create -f path/to/issue.md
 
 #### Creating a Draft
 
-Create a minimal issue draft in `template.issue.md` in the current directory:
+Create a minimal issue draft in `.issues/template.issue.md` (the default `--out`):
 
 ```bash
 gh mkissue template
@@ -46,7 +46,7 @@ gh mkissue pull 4,5,89
 gh mkissue pull open
 ```
 
-This saves issues and their supported metadata under the repository's `issues/` directory. Use `--dir` to choose another directory and `--force` to replace an existing draft. See the [pull guide](docs/content/commands/pull.md) for details.
+This saves issues and their supported metadata under the repository's `.issues/` directory. Use `--dir` to choose another directory and `--force` to replace an existing draft. See the [pull guide](docs/content/commands/pull.md) for details.
 
 #### Pushing an Edited Issue
 
@@ -145,6 +145,21 @@ This is the issue body written in Markdown.
 ```
 
 See the [create guide](docs/content/commands/create.md) and [`templates/template.issue.md`](templates/template.issue.md) for the complete specification and all supported fields.
+
+## Configuration
+
+Defaults for all commands come from an embedded `defaults.jsonc`. Place a `.mkissues.jsonc` (or `.mkissues.json`) in the repository root to override them; only the keys you set are changed. Precedence: CLI flags > config file > embedded defaults.
+
+```jsonc
+{
+  "template": { "out": ".issues/template.issue.md", "elaborate": false },
+  "create": { "branch": "main", "gist": null, "createLabels": true, "clean": false },
+  "pull": { "dir": ".issues", "force": false },
+  "push": { "dir": ".issues", "force": false, "createLabels": true, "clean": false },
+}
+```
+
+Relative `pull.dir` and `push.dir` values are resolved from the repository root. `create.branch` applies only together with `--repo`.
 
 ## Contributing
 

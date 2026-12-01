@@ -10,7 +10,7 @@ sidebar:
 gh mkissue template
 ```
 
-This creates `template.issue.md` in the current directory. The draft contains the supported frontmatter fields; optional fields are commented out. Fill in the required title and add the issue body after the closing `---`.
+This creates `.issues/template.issue.md` in the current directory (configurable in `.mkissues.jsonc`). The draft contains the supported frontmatter fields; optional fields are commented out. Fill in the required title and add the issue body after the closing `---`.
 
 Choose a different destination, include the full template reference, or print to standard output:
 
