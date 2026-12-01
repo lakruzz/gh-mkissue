@@ -1,0 +1,25 @@
+{
+  "template": {
+    "out": ".issues/template.issue.md", // -o, --out: Output file
+    "elaborate": false, // -e, --elaborate: Include full template reference
+  },
+
+  "create": {
+    "branch": "main", // -b, --branch: Branch name to get file from (used with --repo)
+    "gist": null, // -g, --gist: Gist ID to get file from
+    "createLabels": true, // --create-labels: Create missing labels
+    "clean": false, // -c, --clean: Delete unchanged local source after success
+  },
+
+  "pull": {
+    "dir": ".issues", // -d, --dir: Output directory
+    "force": false, // -f, --force: Replace existing draft
+  },
+
+  "push": {
+    "dir": ".issues", // -d, --dir: Draft directory
+    "force": false, // -f, --force: Allow description changes on commented issues
+    "createLabels": true, // --create-labels: Create missing labels
+    "clean": false, // -c, --clean: Delete unchanged local drafts after success
+  },
+}

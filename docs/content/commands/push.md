@@ -13,7 +13,7 @@ gh mkissue push 7 --force
 gh mkissue push 7 --clean --create-labels
 ```
 
-Push accepts one issue number or a comma-separated list without spaces; `open` is not supported. It reads drafts from `issues/` at the repository root, or from `--dir` (`-d`), which resolves relative paths from the current directory. Each selected issue must have exactly one matching `<number>-*.md` file. The entire batch is checked for missing, ambiguous, or invalid drafts before any updates.
+Push accepts one issue number or a comma-separated list without spaces; `open` is not supported. It reads drafts from `.issues/` at the repository root (configurable in `.mkissues.jsonc`), or from `--dir` (`-d`), which resolves relative paths from the current directory. Each selected issue must have exactly one matching `<number>-*.md` file. The entire batch is checked for missing, ambiguous, or invalid drafts before any updates.
 
 The draft is the desired complete state: push synchronizes the title, body, assignees, labels, milestone, and projects. Omitted optional fields remove the corresponding remote metadata. Issue state, comments, and project status are not changed. Missing labels fail unless `--create-labels` is supplied. Project access requires the appropriate GitHub CLI authorization.
 

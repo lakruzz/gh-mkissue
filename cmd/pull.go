@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/lakruzz/gh-mkissue/cmd/mkissue"
+	"github.com/lakruzz/gh-mkissue/internal/config"
 	"github.com/spf13/cobra"
 )
 
@@ -40,16 +41,22 @@ func newPullCmd() *cobra.Command {
 }
 
 func newPullCmdWith(listOpen func() ([]int, error), pull func(int, string, bool) (string, error)) *cobra.Command {
-	var directory string
-	var force bool
+	cfg, cfgErr := config.Load()
+	directory, force := cfg.Pull.Dir, cfg.Pull.Force
 	command := &cobra.Command{
 		Use:   "pull <issue-numbers|open>",
 		Short: "Pull issues into local Markdown files",
 		Long:  "Pull a comma-separated list of issue numbers, or all open issues, into local Markdown files.",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(command *cobra.Command, args []string) error {
+			if cfgErr != nil {
+				return cfgErr
+			}
 			if command.Flags().Changed("dir") && directory == "" {
 				return fmt.Errorf("directory cannot be empty")
+			}
+			if !command.Flags().Changed("dir") {
+				directory = cfg.ResolveDir(directory)
 			}
 			var numbers []int
 			var err error
@@ -68,8 +75,8 @@ func newPullCmdWith(listOpen func() ([]int, error), pull func(int, string, bool)
 			return pullIssues(command.OutOrStdout(), numbers, directory, force, pull)
 		},
 	}
-	command.Flags().StringVarP(&directory, "dir", "d", "", "Output directory (default: issues at repository root)")
-	command.Flags().BoolVarP(&force, "force", "f", false, "Replace an existing draft for this issue")
+	command.Flags().StringVarP(&directory, "dir", "d", directory, "Output directory; default from .mkissues.jsonc")
+	command.Flags().BoolVarP(&force, "force", "f", force, "Replace an existing draft for this issue")
 	return command
 }
 

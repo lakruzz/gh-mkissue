@@ -34,7 +34,7 @@ Generate a starter file in the current directory:
 gh mkissue template
 ```
 
-Use `--out` to choose another file or `--out -` to print the draft. Add `--elaborate` for the full template reference. Edit `template.issue.md` to provide a title and issue description. The file has YAML frontmatter followed by a Markdown body:
+Use `--out` to choose another file or `--out -` to print the draft. Add `--elaborate` for the full template reference. Edit `.issues/template.issue.md` to provide a title and issue description. The file has YAML frontmatter followed by a Markdown body:
 
 ```markdown
 ---
@@ -59,13 +59,13 @@ You can read the source from a branch, another repository, or a gist using `--br
 
 ## Edit an existing issue
 
-Pull an issue into the repository's `issues/` directory, edit the resulting Markdown file, and push it back:
+Pull an issue into the repository's `.issues/` directory, edit the resulting Markdown file, and push it back:
 
 ```bash
 gh mkissue pull 7
 gh mkissue push 7
 ```
 
-Pull accepts comma-separated issue numbers without spaces, or `open` for all open issues. Use `--dir` to select another directory, and `--force` to replace an existing local draft. The default `issues/` directory receives a `.gitignore` if needed; existing ignore files and already tracked files are left unchanged.
+Pull accepts comma-separated issue numbers without spaces, or `open` for all open issues. Use `--dir` to select another directory, and `--force` to replace an existing local draft. The default `.issues/` directory receives a `.gitignore` if needed; existing ignore files and already tracked files are left unchanged.
 
 Push treats the draft as the desired complete state; omitted optional fields remove the corresponding issue metadata. It accepts comma-separated issue numbers, and `--dir` selects the source directory. Changing the description of an issue with comments requires `--force`. Use `--clean` to remove unchanged drafts after successful updates.
