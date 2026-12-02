@@ -152,3 +152,26 @@ func TestRootCommands(t *testing.T) {
 		t.Error("removed nested mkissue command is still registered")
 	}
 }
+
+func TestTemplateGitignore(t *testing.T) {
+	root := t.TempDir()
+	newDir := filepath.Join(root, "new")
+	command := newTemplateCmd()
+	command.SetArgs([]string{outputFlag, filepath.Join(newDir, "issue.md")})
+	if err := command.Execute(); err != nil {
+		t.Fatal(err)
+	}
+	// #nosec G304 -- path is inside the test's temporary directory
+	content, err := os.ReadFile(filepath.Join(newDir, ".gitignore"))
+	if err != nil || string(content) != "*\n" {
+		t.Errorf("gitignore = %q, error = %v", content, err)
+	}
+	command = newTemplateCmd()
+	command.SetArgs([]string{outputFlag, filepath.Join(root, "issue.md")})
+	if err := command.Execute(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(root, ".gitignore")); !os.IsNotExist(err) {
+		t.Errorf("unexpected .gitignore in existing directory: %v", err)
+	}
+}

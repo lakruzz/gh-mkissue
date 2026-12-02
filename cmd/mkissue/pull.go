@@ -216,7 +216,7 @@ func ensurePullDirectory(directory string, defaultDirectory bool) error {
 	if err != nil {
 		return fmt.Errorf("create issues .gitignore: %w", err)
 	}
-	_, writeErr := ignoreFile.WriteString("*\n!.gitignore\n")
+	_, writeErr := ignoreFile.WriteString("*\n")
 	closeErr := ignoreFile.Close()
 	if writeErr != nil {
 		return fmt.Errorf("write issues .gitignore: %w", writeErr)

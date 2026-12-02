@@ -11,7 +11,7 @@ import (
 )
 
 const exampleTitle = "Example"
-const expectedIgnore = "*\n!.gitignore\n"
+const expectedIgnore = "*\n"
 
 func TestParseOpenIssuePages(t *testing.T) {
 	tests := []struct {
@@ -223,11 +223,6 @@ func TestPullIgnoreRules(t *testing.T) {
 		t.Errorf("issue file is not ignored: %v", err)
 	}
 	// #nosec G204 -- path is inside the test's temporary directory
-	command = exec.Command("git", "check-ignore", "-q", filepath.Join(root, "issues", ".gitignore"))
-	command.Dir = root
-	if err := command.Run(); err == nil {
-		t.Error("issues/.gitignore should not be ignored")
-	}
 }
 
 func TestIssueSlug(t *testing.T) {

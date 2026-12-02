@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -31,8 +32,15 @@ func newTemplateCmd() *cobra.Command {
 				_, err := io.WriteString(command.OutOrStdout(), template)
 				return err
 			}
-			if err := os.MkdirAll(filepath.Dir(output), 0700); err != nil {
+			directory := filepath.Dir(output)
+			_, statErr := os.Stat(directory)
+			if err := os.MkdirAll(directory, 0700); err != nil {
 				return fmt.Errorf("create template directory: %w", err)
+			}
+			if errors.Is(statErr, os.ErrNotExist) {
+				if err := os.WriteFile(filepath.Join(directory, ".gitignore"), []byte("*\n"), 0600); err != nil {
+					return fmt.Errorf("write template .gitignore: %w", err)
+				}
 			}
 			// #nosec G304 -- output path is supplied by the user
 			file, err := os.OpenFile(output, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
